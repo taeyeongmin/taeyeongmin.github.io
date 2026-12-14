@@ -1,49 +1,396 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="ko">
+
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>신세계 까사미아·JAJU CRM 통합 | 민태영</title>
-  <meta name="description" content="브랜드별 혜택 정책을 POS와 두 온라인몰의 거래 흐름에 반영했습니다.">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+
+  <link href="https://fonts.googleapis.com/css?family=Poppins:100,200,300,400,500,600,700,800,900" rel="stylesheet">
+
+  <!-- ✅ 상세 페이지 경로: /pages/project-detail/ 이므로 ../../ 로 올라감 -->
+  <link rel="stylesheet" href="../../css/open-iconic-bootstrap.min.css">
+  <link rel="stylesheet" href="../../css/animate.css">
+  <link rel="stylesheet" href="../../css/owl.carousel.min.css">
+  <link rel="stylesheet" href="../../css/owl.theme.default.min.css">
+  <link rel="stylesheet" href="../../css/magnific-popup.css">
+  <link rel="stylesheet" href="../../css/aos.css">
+  <link rel="stylesheet" href="../../css/ionicons.min.css">
+  <link rel="stylesheet" href="../../css/flaticon.css">
+  <link rel="stylesheet" href="../../css/icomoon.css">
+  <link rel="stylesheet" href="../../css/style.css">
+
   <style>
-    * { box-sizing: border-box }
-    body { margin: 0; font: 16px/1.8 system-ui, "Malgun Gothic", sans-serif; color: #13213c; word-break: keep-all; overflow-wrap: anywhere }
-    .wrap { width: min(760px, 90%); margin: auto }
-    a { color: #234cd5; font-weight: 650; text-underline-offset: 4px }
-    header { border-bottom: 1px solid #dce3ef; padding: 18px 0 }
-    main { padding: clamp(32px, 7vw, 72px) 0 }
-    h1 { font-size: clamp(32px, 5vw, 48px); line-height: 1.25; letter-spacing: -.045em; margin: 12px 0 18px }
-    h2 { font-size: 24px; line-height: 1.4; margin: 0 0 10px }
-    p { margin: 0 0 12px; color: #43536d }
-    li { color: #43536d }
-    li + li { margin-top: 8px }
-    ul { padding-left: 1.25em }
-    section { border-top: 1px solid #dce3ef; margin-top: 28px; padding-top: 24px }
-    .meta { color: #234cd5; font-weight: 700; font-size: 14px }
-    .lead { font-weight: 650; font-size: 19px; color: #13213c }
-    footer { border-top: 1px solid #dce3ef; padding: 20px 0 32px }
+    :root {
+      --accent: #F96D00;
+      --accent-weak: rgba(249, 109, 0, .10);
+      --ink: #111;
+      --muted: rgba(0, 0, 0, .85);
+      --line: rgba(0, 0, 0, .08);
+      --card-shadow: 0 10px 28px rgba(0, 0, 0, .08);
+    }
+
+    /* navbar가 없는 페이지이므로 상단 여백만 안정적으로 확보 */
+    body {
+      padding-top: 48px;
+    }
+
+    /* 헤더 */
+    .detail-hero {
+      padding: 36px 0 18px;
+    }
+
+    .detail-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12.5px;
+      color: var(--muted);
+      border: 1px solid var(--line);
+      background: rgba(0, 0, 0, .02);
+      padding: 6px 10px;
+      border-radius: 999px;
+    }
+
+    .detail-kicker .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-weak);
+    }
+
+    .detail-title {
+      margin: 14px 0 10px;
+      font-size: clamp(28px, 3vw, 40px);
+      font-weight: 800;
+      color: var(--ink);
+      letter-spacing: -0.5px;
+      line-height: 1.2;
+    }
+
+    .detail-sub {
+      margin: 0;
+      color: var(--muted);
+      font-size: 15px;
+      line-height: 1.7;
+      max-width: 72ch;
+    }
+
+    /* 상단 요약 카드 */
+    .summary-grid {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 14px;
+      margin-top: 18px;
+    }
+
+    .summary-card {
+      grid-column: span 6;
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      box-shadow: var(--card-shadow);
+      padding: 16px 16px 14px;
+    }
+
+    .summary-card h4 {
+      margin: 0 0 10px;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .summary-card ul {
+      margin: 0;
+      padding-left: 18px;
+      color: var(--muted);
+      font-size: 13.5px;
+      line-height: 1.65;
+    }
+
+    /* 섹션 */
+    .detail-section {
+      padding: 44px 0;
+    }
+
+    .detail-section.bg-soft {
+      background: #fafafa;
+      border-top: 1px solid rgba(0, 0, 0, .03);
+      border-bottom: 1px solid rgba(0, 0, 0, .03);
+    }
+
+    .section-title {
+      margin: 0 0 14px;
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: -0.2px;
+      color: var(--ink);
+    }
+
+    .section-desc {
+      margin: 0 0 18px;
+      color: var(--muted);
+      line-height: 1.8;
+      font-size: 14.5px;
+      max-width: 80ch;
+    }
+
+    /* 케이스 스터디 카드 */
+    .case {
+      border: 1px solid var(--line);
+      background: #fff;
+      border-radius: 14px;
+      box-shadow: var(--card-shadow);
+      padding: 18px;
+      margin-top: 14px;
+    }
+
+    .case-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 10px;
+    }
+
+    .case-title {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--ink);
+      letter-spacing: -0.2px;
+      line-height: 1.35;
+    }
+
+    .case-badge {
+      flex: 0 0 auto;
+      font-size: 12px;
+      font-weight: 700;
+      color: rgba(0, 0, 0, .72);
+      border: 1px solid var(--line);
+      background: rgba(0, 0, 0, .02);
+      padding: 6px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .case-grid {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 12px;
+      margin-top: 10px;
+    }
+
+    .case-item {
+      grid-column: span 4;
+      border: 1px solid rgba(0, 0, 0, .06);
+      background: rgba(0, 0, 0, .015);
+      border-radius: 12px;
+      padding: 12px 12px 10px;
+    }
+
+    .case-item h5 {
+      margin: 0 0 6px;
+      font-size: 12.5px;
+      font-weight: 800;
+      color: rgba(0, 0, 0, .82);
+    }
+
+    .case-item p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 13.5px;
+      line-height: 1.65;
+    }
+
+    .metric {
+      margin-top: 12px;
+      padding: 12px 12px;
+      border-radius: 12px;
+      border: 1px solid rgba(249, 109, 0, .22);
+      background: var(--accent-weak);
+      color: rgba(0, 0, 0, .78);
+      font-size: 13.5px;
+      line-height: 1.65;
+    }
+
+    .metric strong {
+      color: rgba(0, 0, 0, .92);
+    }
+
+    .metric .accent {
+      color: var(--accent);
+      font-weight: 800;
+    }
+
+    /* TOC */
+    .toc {
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 14px 16px;
+      background: #fff;
+      box-shadow: var(--card-shadow);
+    }
+
+    .toc h4 {
+      margin: 0 0 10px;
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--ink);
+    }
+
+    .toc a {
+      display: block;
+      padding: 8px 0;
+      color: rgba(0, 0, 0, .72);
+      border-top: 1px dashed rgba(0, 0, 0, .10);
+      text-decoration: none;
+      font-size: 13.5px;
+    }
+
+    .toc a:first-of-type {
+      border-top: 0;
+    }
+
+    .toc a:hover {
+      color: var(--accent);
+    }
+
+    /* 하단 버튼 */
+    .detail-actions {
+      margin-top: 28px;
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      border-top: 1px solid rgba(0, 0, 0, .06);
+      padding-top: 18px;
+    }
+
+    /* 반응형 */
+    @media (max-width: 992px) {
+      .summary-card {
+        grid-column: span 12;
+      }
+
+      .case-item {
+        grid-column: span 12;
+      }
+    }
   </style>
 </head>
+
 <body>
-  <header><div class="wrap"><a href="../../index.html#projects-section">← 주요 프로젝트 목록</a></div></header>
-  <main class="wrap">
-    <p class="meta">2026.08 — 진행 중 · 퀸텟시스템즈</p>
-    <h1>신세계 까사미아·JAJU CRM 통합</h1>
-    <p class="lead">브랜드별 혜택 정책을 POS와 두 온라인몰의 거래 흐름에 반영했습니다.</p>
-    <p>쿠폰·포인트 정책을 CRM에 반영하고, 채널 연동 로직 수정과 거래 데이터 검증을 담당했습니다.</p>
-    <section>
-      <h2>문제 상황</h2>
-      <p>까사미아와 JAJU가 CRM을 함께 사용해도 쿠폰과 포인트는 각 브랜드 정책대로 처리돼야 했습니다. 특히 포인트 적립 요청에 브랜드 코드가 빠지면 어느 브랜드에 적립해야 하는지 판단할 근거가 필요했습니다.</p>
-    </section>
-    <section>
-      <h2>채널별로 확인한 조건</h2>
-      <ul><li><strong>공통 적립 API.</strong> 브랜드 코드가 빠진 요청은 적립 단계에서 실패하도록 필수값을 검증했습니다.</li><li><strong>온라인몰.</strong> 최초 적립이 실패해도 후속 거래 데이터의 채널 코드로 브랜드를 식별할 수 있으면 구매 내역을 생성하고 사후 적립 대상으로 처리하는 흐름을 확인했습니다.</li><li><strong>POS.</strong> 실패 후 수신되는 구매 데이터에 브랜드를 보완할 근거가 없으면 브랜드별 구매 금액을 합산할 수 없습니다. 이 경우 구매 내역과 적립을 생성하지 않는 조건으로 구분했습니다.</li></ul>
-    </section>
-    <section>
-      <h2>검증과 결과</h2>
-      <p>POS와 두 온라인몰을 대상으로 브랜드별 업무 시나리오를 만들고, 검증 쿼리로 쿠폰·포인트 처리 결과와 거래 데이터를 대조했습니다. 확인 결과를 엑셀로 정리해 현업에 제공했고, 담당자가 채널별 예상 결과와 실제 결과를 비교하며 검수할 수 있게 했습니다.</p>
-    </section>
-  </main>
-  <footer><div class="wrap">민태영 · 백엔드 개발자</div></footer>
+
+  <section class="detail-hero">
+    <div class="container">
+      <span class="detail-kicker"><span class="dot"></span> Work Project · 2026.08 — 진행 중 · 퀸텟시스템즈</span>
+      <h1 class="detail-title">신세계 까사미아·JAJU CRM 통합</h1>
+      <p class="detail-sub">브랜드별 혜택 정책을 POS와 두 온라인몰의 거래 흐름에 반영했습니다. 쿠폰·포인트 정책을 CRM에 반영하고, 채널 연동 로직 수정과 거래 데이터 검증을 담당했습니다.</p>
+
+      <div class="row mt-4">
+        <div class="col-lg-8">
+          <div class="summary-grid">
+            <div class="summary-card">
+              <h4>핵심 개선 포인트</h4>
+              <ul>
+                <li>브랜드별 쿠폰·포인트 정책 반영</li>
+                <li>POS와 온라인몰의 적립 실패 처리 검증</li>
+                <li>검증 쿼리와 엑셀로 현업 검수 지원</li>
+              </ul>
+            </div>
+            <div class="summary-card">
+              <h4>내 역할</h4>
+              <ul>
+                <li>채널 연동 로직 수정</li>
+                <li>브랜드별 업무 시나리오 구성</li>
+                <li>거래 데이터 정합성 검증</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-lg-4 mt-4 mt-lg-0">
+          <div class="toc">
+            <h4>목차</h4>
+            <a href="#sec-1">1. 서비스 개요 | 배경과 목적</a>
+            <a href="#sec-2">2. 진행한 일 | 문제 해결</a>
+            <a href="#sec-3">3. 검증과 결과</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="sec-1" class="detail-section bg-soft">
+    <div class="container">
+      <h2 class="section-title">1. 서비스 개요 | 배경과 목적</h2>
+      <div class="case">
+        <div class="case-head">
+          <h3 class="case-title">브랜드 코드가 누락된 적립 요청</h3>
+        </div>
+        <p class="section-desc mb-0">까사미아와 JAJU가 CRM을 함께 사용해도 쿠폰과 포인트는 각 브랜드 정책대로 처리돼야 했습니다. 특히 포인트 적립 요청에 브랜드 코드가 빠지면 어느 브랜드에 적립해야 하는지 판단할 근거가 필요했습니다.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="sec-2" class="detail-section">
+    <div class="container">
+      <h2 class="section-title">2. 진행한 일 | 문제 해결</h2>
+      <div class="case">
+        <div class="case-head">
+          <h3 class="case-title">채널별 적립 실패 처리</h3>
+        </div>
+        <div class="case-grid">
+          <div class="case-item">
+            <h5>공통 적립 API</h5>
+            <p>브랜드 코드가 빠진 요청은 적립 단계에서 실패하도록 필수값을 검증했습니다.</p>
+          </div>
+          <div class="case-item">
+            <h5>온라인몰</h5>
+            <p>최초 적립이 실패해도 후속 거래 데이터의 채널 코드로 브랜드를 식별할 수 있으면 구매 내역을 생성하고 사후 적립 대상으로 처리하는 흐름을 확인했습니다.</p>
+          </div>
+          <div class="case-item">
+            <h5>POS</h5>
+            <p>실패 후 수신되는 구매 데이터에 브랜드를 보완할 근거가 없으면 브랜드별 구매 금액을 합산할 수 없습니다. 이 경우 구매 내역과 적립을 생성하지 않는 조건으로 구분했습니다.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="sec-3" class="detail-section bg-soft">
+    <div class="container">
+      <h2 class="section-title">3. 검증과 결과</h2>
+      <div class="case">
+        <div class="case-head">
+          <h3 class="case-title">채널별 테스트와 현업 검수</h3>
+        </div>
+        <p class="section-desc mb-0">POS와 두 온라인몰을 대상으로 브랜드별 업무 시나리오를 만들고, 검증 쿼리로 쿠폰·포인트 처리 결과와 거래 데이터를 대조했습니다. 확인 결과를 엑셀로 정리해 현업에 제공했고, 담당자가 채널별 예상 결과와 실제 결과를 비교하며 검수할 수 있게 했습니다.</p>
+      </div>
+
+      <div class="detail-actions">
+        <a href="../../index.html#projects-section" class="btn btn-primary py-2 px-4">
+          프로젝트 목록으로
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <footer class="ftco-footer ftco-section">
+    <div class="container text-center">
+      <p class="mb-0">
+        Copyright &copy;
+        <script>document.write(new Date().getFullYear());</script>
+        MinTaeYeong
+      </p>
+    </div>
+  </footer>
+
+  <script src="../../js/jquery.min.js"></script>
+  <script src="../../js/bootstrap.min.js"></script>
 </body>
+
 </html>
