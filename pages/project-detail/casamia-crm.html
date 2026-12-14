@@ -288,7 +288,7 @@
     <div class="container">
       <span class="detail-kicker"><span class="dot"></span> Work Project · 2026.08 — 진행 중 · 퀸텟시스템즈</span>
       <h1 class="detail-title">신세계 까사미아·JAJU CRM 통합</h1>
-      <p class="detail-sub">브랜드별 혜택 정책을 POS와 두 온라인몰의 거래 흐름에 반영했습니다. 쿠폰·포인트 정책을 CRM에 반영하고, 채널 연동 로직 수정과 거래 데이터 검증을 담당했습니다.</p>
+      <p class="detail-sub">매장 POS와 까사미아·JAJU 온라인몰에서 발생한 거래를 하나의 CRM에서 관리하는 프로젝트입니다. 브랜드별 쿠폰·포인트 정책을 반영하고 적립 실패 시 채널별 후속 처리를 검증했습니다.</p>
 
       <div class="row mt-4">
         <div class="col-lg-8">
@@ -317,7 +317,7 @@
             <h4>목차</h4>
             <a href="#sec-1">1. 서비스 개요 | 배경과 목적</a>
             <a href="#sec-2">2. 진행한 일 | 문제 해결</a>
-            <a href="#sec-3">3. 검증과 결과</a>
+            <a href="#sec-3">3. 성과와 결과</a>
           </div>
         </div>
       </div>
@@ -327,11 +327,12 @@
   <section id="sec-1" class="detail-section bg-soft">
     <div class="container">
       <h2 class="section-title">1. 서비스 개요 | 배경과 목적</h2>
+      <p class="section-desc">고객이 매장이나 온라인몰에서 구매하면 CRM은 거래 내역을 바탕으로 포인트를 적립하고, 회원이 사용할 수 있는 쿠폰을 조회합니다. 두 브랜드의 CRM을 통합하면서 같은 회원이라도 구매한 브랜드와 채널에 따라 적용할 혜택을 구분해야 했습니다.</p>
       <div class="case">
         <div class="case-head">
-          <h3 class="case-title">브랜드 코드가 누락된 적립 요청</h3>
+          <h3 class="case-title">하나의 거래에서 브랜드별 적립 기준을 구분하는 이유</h3>
         </div>
-        <p class="section-desc mb-0">까사미아와 JAJU가 CRM을 함께 사용해도 쿠폰과 포인트는 각 브랜드 정책대로 처리돼야 했습니다. 특히 포인트 적립 요청에 브랜드 코드가 빠지면 어느 브랜드에 적립해야 하는지 판단할 근거가 필요했습니다.</p>
+        <p class="section-desc mb-0">한 영수증에 두 브랜드의 상품이 함께 있으면 결제 총액만으로는 각 브랜드의 적립 대상 금액을 알 수 없습니다. 포인트를 사용한 주문에서는 상품별 차감액까지 반영해야 합니다. 통합의 목표는 각 브랜드의 정책을 유지하면서 거래 금액과 적립 내역을 함께 검증할 수 있게 하는 것이었습니다.</p>
       </div>
     </div>
   </section>
@@ -341,34 +342,43 @@
       <h2 class="section-title">2. 진행한 일 | 문제 해결</h2>
       <div class="case">
         <div class="case-head">
-          <h3 class="case-title">채널별 적립 실패 처리</h3>
+          <h3 class="case-title">브랜드 코드가 빠진 적립 요청 처리</h3>
         </div>
+        <p class="section-desc mb-0">적립 API 호출에 실패하면 채널에서 구매 데이터를 다시 보냅니다. 이때 온라인몰과 POS가 보내는 정보에 차이가 있어, 같은 실패라도 후속 처리 기준을 구분했습니다.</p>
         <div class="case-grid">
           <div class="case-item">
             <h5>공통 적립 API</h5>
-            <p>브랜드 코드가 빠진 요청은 적립 단계에서 실패하도록 필수값을 검증했습니다.</p>
+            <p>상품의 브랜드 코드를 필수 항목으로 검증했습니다. 코드가 빠진 요청은 적립 단계에서 실패로 응답하도록 처리했습니다.</p>
           </div>
           <div class="case-item">
             <h5>온라인몰</h5>
-            <p>최초 적립이 실패해도 후속 거래 데이터의 채널 코드로 브랜드를 식별할 수 있으면 구매 내역을 생성하고 사후 적립 대상으로 처리하는 흐름을 확인했습니다.</p>
+            <p>후속 거래의 채널 코드로 브랜드를 확인할 수 있는 경우에는 구매 내역을 생성하고 사후 적립 배치의 처리 대상이 되는지 확인했습니다.</p>
           </div>
           <div class="case-item">
             <h5>POS</h5>
-            <p>실패 후 수신되는 구매 데이터에 브랜드를 보완할 근거가 없으면 브랜드별 구매 금액을 합산할 수 없습니다. 이 경우 구매 내역과 적립을 생성하지 않는 조건으로 구분했습니다.</p>
+            <p>최초 요청과 같은 데이터가 다시 들어와도 누락된 브랜드를 확인할 수 없습니다. 이 경우 구매 내역 생성과 포인트 적립을 모두 제외했습니다.</p>
           </div>
         </div>
+      </div>
+
+      <div class="case">
+        <div class="case-head">
+          <h3 class="case-title">포인트 사용 후 브랜드별 금액 검증</h3>
+        </div>
+        <p class="section-desc mb-0">주문 전체에 적용된 사용 포인트를 상품 금액 비율에 따라 나누고, 각 상품 금액에서 해당 배분액을 차감했습니다. 이후 상품을 브랜드별로 묶어 합계를 계산하고, 두 브랜드의 합이 영수증의 적립 대상 총액과 일치하는지 검증했습니다.</p>
       </div>
     </div>
   </section>
 
   <section id="sec-3" class="detail-section bg-soft">
     <div class="container">
-      <h2 class="section-title">3. 검증과 결과</h2>
+      <h2 class="section-title">3. 성과와 결과</h2>
       <div class="case">
         <div class="case-head">
-          <h3 class="case-title">채널별 테스트와 현업 검수</h3>
+          <h3 class="case-title">채널별 처리 결과를 현업이 검수할 수 있도록 정리</h3>
         </div>
-        <p class="section-desc mb-0">POS와 두 온라인몰을 대상으로 브랜드별 업무 시나리오를 만들고, 검증 쿼리로 쿠폰·포인트 처리 결과와 거래 데이터를 대조했습니다. 확인 결과를 엑셀로 정리해 현업에 제공했고, 담당자가 채널별 예상 결과와 실제 결과를 비교하며 검수할 수 있게 했습니다.</p>
+        <p class="section-desc mb-0">브랜드 코드가 누락된 거래에 대해 온라인몰은 사후 적립 대상 여부를, POS는 구매 내역과 적립 내역이 생성됐는지를 확인했습니다. 포인트 사용 거래에서는 상품별 차감액과 브랜드별 합계를 대조해 영수증 금액과 일치하는지 검증했습니다.</p>
+        <div class="metric"><strong>현업 검수 지원</strong><br>브랜드별 통합 테스트에서 쿠폰·포인트 처리 결과를 SQL로 조회하고, 시나리오별 결과를 엑셀로 정리해 현업에 전달했습니다. 현업 담당자는 매장과 두 온라인몰에서 동일한 조건이 각 브랜드 정책대로 처리됐는지 비교할 수 있었습니다.</div>
       </div>
 
       <div class="detail-actions">
