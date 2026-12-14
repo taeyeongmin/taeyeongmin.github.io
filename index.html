@@ -33,10 +33,13 @@
     .cta { background: var(--blue); color: white; padding: 10px 20px; border-radius: 8px }
     .label, time { color: var(--blue); font: bold 14px/1.6 ui-monospace, monospace; letter-spacing: .045em }
     aside { background: #102550; color: white; border-radius: 20px; padding: 28px 34px }
-    aside a { display: block; color: white; padding: 18px 0; font-size: 19px }
-    aside a + a { border-top: 1px solid #ffffff33 }
-    aside small { display: block; color: #aecaff; font-size: 14px; font-weight: 500 }
-    aside a::after { content: "↘"; float: right; color: #aecaff }
+    aside h2 { font-size: 25px; margin: 0 0 12px }
+    aside dl { margin: 0 }
+    aside dl div { display: grid; grid-template-columns: 74px 1fr; gap: 10px; padding: 8px 0 }
+    aside dl div + div { border-top: 1px solid #ffffff33 }
+    aside dt { color: #aecaff; font-weight: 600 }
+    aside dd { margin: 0 }
+    aside a { color: white }
     section:not(.hero),footer { padding: 56px 0; border-top: 1px solid var(--line) }
     h2 { font-size: 32px; margin: 6px 0 26px }
     h3 { font-size: 22px; margin: 6px 0 12px }
@@ -53,7 +56,7 @@
     details { padding: 18px 0 }
     summary { cursor: pointer; font-weight: bold }
     details p { margin-top: 10px }
-    .grid + details { margin-top: 32px }
+    .other-projects { margin: 32px 0 12px }
     footer { background: #eff4ff }
     footer small { display: block; margin-top: 34px }
     @media(max-width: 800px) {
@@ -61,7 +64,6 @@
       .hero { padding: 42px 0; gap: 32px }
       .hero p { font-size: 16px }
       article,aside { padding: 20px }
-      aside a { padding: 12px 0; font-size: 17px }
       nav { min-height: 60px; gap: 8px; font-size: 14px }
       nav .links { gap: 12px }
       .brand span { display: none }
@@ -94,10 +96,17 @@
         <a href="https://tytydev.tistory.com/">기술 블로그 ↗</a>
       </div>
     </div>
-    <aside aria-label="대표 사례">
-      <a href="#crm"><small>01 &nbsp; 신세계 casamia · JAJU</small>브랜드별 쿠폰·포인트 정책 통합</a>
-      <a href="#mall"><small>02 &nbsp; 아이스크림몰</small>동시 주문 시 초과 판매 방지</a>
-      <a href="#mail"><small>03 &nbsp; 사내 그룹웨어</small>요청 응답 시간 2~3초 → 약 0.5초</a>
+    <aside aria-label="기본 정보">
+      <h2>Basic Info</h2>
+      <dl>
+        <div><dt>이름</dt><dd>민태영</dd></div>
+        <div><dt>직무</dt><dd>백엔드 개발자</dd></div>
+        <div><dt>경력</dt><dd>5년 차</dd></div>
+        <div><dt>주요 기술</dt><dd>Java · Spring Boot · MyBatis · JPA · RDB</dd></div>
+        <div><dt>활동 지역</dt><dd>경기 부천</dd></div>
+        <div><dt>GitHub</dt><dd><a href="https://github.com/taeyeongmin">github.com/taeyeongmin</a></dd></div>
+        <div><dt>블로그</dt><dd><a href="https://tytydev.tistory.com/">tytydev.tistory.com</a></dd></div>
+      </dl>
     </aside>
   </section>
   <section id="career">
@@ -127,6 +136,7 @@
           <li>검증 쿼리로 처리 결과를 대조하고, 현업 담당자가 직접 검수할 수 있도록 결과를 엑셀로 정리했습니다.</li>
         </ul>
         <div class="tags">CRM · POS · 온라인몰 · SQL</div>
+        <div class="links"><a href="pages/project-detail/casamia-crm.html">까사미아·JAJU CRM 상세 보기 →</a></div>
       </article>
       <article id="descente">
         <div class="label">2026.04 — 2026.08</div>
@@ -137,27 +147,7 @@
           <li>운영 데이터가 일치하지 않을 때는 처리 단계를 따라가며 원인을 찾고 관련 로직을 수정했습니다.</li>
         </ul>
         <div class="tags">CRM · ETL · 데이터 정합성 검증</div>
-      </article>
-      <article id="osstem">
-        <div class="label">2025.10 — 2025.12</div>
-        <h3>오스템임플란트 정기 주문</h3>
-        <p>정기배송 기간이 모든 계약에 24개월로 적용되던 문제를 찾아 실제 계약 기간에 따라 계산하도록 수정했습니다.</p>
-        <ul>
-          <li>관리자용 정기 주문 기능과 연동 API를 개발했습니다.</li>
-          <li>주문 화면 담당자와 요청·응답 형식, 주문 상태 변화, 예외 조건을 정리하고 통합 테스트를 진행했습니다.</li>
-        </ul>
-        <div class="tags">Spring Boot · Next.js · API 연동</div>
-      </article>
-      <article id="mail">
-        <div class="label">2025.03 — 2025.09</div>
-        <h3>그룹웨어 메일 발송 비동기화</h3>
-        <p>외부 메일 API 응답을 기다리던 요청의 응답 시간을 2~3초에서 약 0.5초로 단축했습니다.</p>
-        <ul>
-          <li>@Async로 사용자 요청과 메일 발송을 분리하고, 발송 요청을 기록하는 아웃박스 패턴을 적용했습니다.</li>
-          <li>전자결재에서 결재선을 트리 형태로 조회할 수 있도록 개선하고 개발·운영 서버 배포를 자동화했습니다.</li>
-        </ul>
-        <div class="tags">Java · Spring · MariaDB · Ubuntu</div>
-        <div class="links"><a href="pages/project-detail/groupware.html">그룹웨어 상세 보기 →</a></div>
+        <div class="links"><a href="pages/project-detail/descente-crm.html">데상트 CRM 상세 보기 →</a></div>
       </article>
       <article id="mall">
         <div class="label">2024.07 — 2025.02</div>
@@ -181,7 +171,23 @@
         <div class="tags">Spring Boot · JPA · JWT · Next.js · Nginx</div>
         <div class="links"><a href="pages/project-detail/study-with.html">StudyWith 상세 보기 →</a><a href="https://github.com/taeyeongmin/study_with_be">GitHub ↗</a><a href="https://study-with-fe.vercel.app/">사이트 ↗</a></div>
       </article>
+      <article id="mail">
+        <div class="label">2025.03 — 2025.09</div>
+        <h3>그룹웨어 메일 발송 비동기화</h3>
+        <p>외부 메일 API 응답을 기다리던 요청의 응답 시간을 2~3초에서 약 0.5초로 단축했습니다.</p>
+        <ul>
+          <li>@Async로 사용자 요청과 메일 발송을 분리하고, 발송 요청을 기록하는 아웃박스 패턴을 적용했습니다.</li>
+          <li>전자결재에서 결재선을 트리 형태로 조회할 수 있도록 개선하고 개발·운영 서버 배포를 자동화했습니다.</li>
+        </ul>
+        <div class="tags">Java · Spring · MariaDB · Ubuntu</div>
+        <div class="links"><a href="pages/project-detail/groupware.html">그룹웨어 상세 보기 →</a></div>
+      </article>
     </div>
+    <h3 class="other-projects">그 외 프로젝트</h3>
+    <details>
+      <summary>2025.10 — 2025.12 · 오스템임플란트 이커머스 리뉴얼</summary>
+      <p>모든 정기배송 계약에 24개월을 적용하던 계산식을 실제 계약 기간 기준으로 수정했습니다. 관리자용 정기 주문 기능과 연동 API를 개발하고, 주문 화면 담당자와 주문 상태 및 예외 상황을 정리해 통합 테스트를 진행했습니다.</p>
+    </details>
     <details>
       <summary>2024.04 — 2024.07 · 창업 지원 사이트 구축</summary>
       <p>관리자가 회원 정보를 열람할 때 열람자, 대상 회원, 사유, 시각을 기록하는 공통 기능을 구현했습니다. Flyway로 개발·테스트 환경의 스키마 변경을 관리하고 Jenkins로 배포를 자동화했습니다. <a href="https://www.alldotstore.co.kr/">사이트 ↗</a></p>
