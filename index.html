@@ -1,484 +1,223 @@
-﻿<!DOCTYPE html>
-<html lang="en">
-
+<!doctype html>
+<html lang="ko">
 <head>
-  <title>백엔드 개발자 민태영</title>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-
-  <link href="https://fonts.googleapis.com/css?family=Poppins:100,200,300,400,500,600,700,800,900" rel="stylesheet">
-
-  <link rel="stylesheet" href="css/open-iconic-bootstrap.min.css">
-  <link rel="stylesheet" href="css/animate.css">
-
-  <link rel="stylesheet" href="css/owl.carousel.min.css">
-  <link rel="stylesheet" href="css/owl.theme.default.min.css">
-  <link rel="stylesheet" href="css/magnific-popup.css">
-
-  <link rel="stylesheet" href="css/aos.css">
-  <link rel="stylesheet" href="css/ionicons.min.css">
-
-  <link rel="stylesheet" href="css/flaticon.css">
-  <link rel="stylesheet" href="css/icomoon.css">
-  <link rel="stylesheet" href="css/style.css">
-  <link rel="stylesheet" href="css/custom.css">
-
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>민태영 | Java · Spring 백엔드 개발자</title>
+  <meta name="description" content="5년 차 백엔드 개발자 민태영의 포트폴리오. CRM 통합, 이커머스 주문과 재고, 비동기 메일 처리 경험을 소개합니다.">
+  <style>
+    * { box-sizing: border-box }
+    :root { --ink: #13213c; --blue: #234cd5; --muted: #50617a; --line: #dce3ef }
+    html { scroll-padding-top: 84px }
+    body { margin: 0; color: var(--ink); font: 16px/1.75 system-ui, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif; word-break: keep-all; overflow-wrap: anywhere; letter-spacing: -.025em }
+    .wrap { width: min(1080px, 90%); margin: auto }
+    a { color: var(--blue); font-weight: 650; text-decoration: none }
+    a:hover { text-decoration: underline; text-underline-offset: 5px }
+    :focus-visible { outline: 3px solid #e27b13; outline-offset: 4px }
+    header { background: white; position: sticky; top: 0; z-index: 1; border-bottom: 1px solid var(--line) }
+    nav, .links, .brand { display: flex; align-items: center; gap: 24px }
+    nav { min-height: 70px; justify-content: space-between; font-size: 15px }
+    nav a { color: var(--ink) }
+    .brand { gap: 10px; font-size: 18px; font-weight: 800 }
+    .brand b { display: grid; place-items: center; background: var(--blue); color: white; width: 35px; height: 35px; border-radius: 50% }
+    .links { flex-wrap: wrap; gap: 10px 22px }
+    .hero, .row { display: grid; grid-template-columns: 1.25fr 1fr; align-items: center; gap: 6% }
+    .hero { padding: 80px 0 }
+    h1,h2,h3,p { margin: 0 }
+    h1,h2,h3 { line-height: 1.35; letter-spacing: -.045em }
+    h1 { font-size: clamp(36px,4.2vw,56px); margin: 16px 0 24px }
+    h1 span, summary { color: var(--blue) }
+    p,li { color: var(--muted) }
+    .hero p { max-width: 32em; font-size: 18px }
+    .hero .links { margin-top: 28px }
+    .cta { background: var(--blue); color: white; padding: 10px 20px; border-radius: 8px }
+    .label, time { color: var(--blue); font: bold 14px/1.6 ui-monospace, monospace; letter-spacing: .045em }
+    aside { background: #102550; color: white; border-radius: 20px; padding: 28px 34px }
+    aside a { display: block; color: white; padding: 18px 0; font-size: 19px }
+    aside a + a { border-top: 1px solid #ffffff33 }
+    aside small { display: block; color: #aecaff; font-size: 14px; font-weight: 500 }
+    aside a::after { content: "↘"; float: right; color: #aecaff }
+    section:not(.hero),footer { padding: 56px 0; border-top: 1px solid var(--line) }
+    h2 { font-size: 32px; margin: 6px 0 26px }
+    h3 { font-size: 22px; margin: 6px 0 12px }
+    .row { grid-template-columns: 28% 1fr; align-items: start; padding: 26px 0 }
+    .row + .row, details { border-top: 1px solid var(--line) }
+    .grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 20px }
+    article { display: flex; flex-direction: column; padding: 30px; border-radius: 16px; border: 1px solid var(--line) }
+    article:target { border-color: var(--blue); background: #f6f9ff }
+    ul { padding-left: 1.2em; margin: 14px 0 18px }
+    li + li { margin-top: 6px }
+    li::marker { color: var(--blue) }
+    .tags { color: #465879; font-size: 14px; font-weight: 600; margin-top: auto; padding-top: 12px }
+    article .links, .row .links { margin-top: 14px; font-size: 15px }
+    details { padding: 18px 0 }
+    summary { cursor: pointer; font-weight: bold }
+    details p { margin-top: 10px }
+    .grid + details { margin-top: 32px }
+    footer { background: #eff4ff }
+    footer small { display: block; margin-top: 34px }
+    @media(max-width: 800px) {
+      .hero,.row,.grid { grid-template-columns: 1fr; gap: 16px }
+      .hero { padding: 42px 0; gap: 32px }
+      .hero p { font-size: 16px }
+      article,aside { padding: 20px }
+      aside a { padding: 12px 0; font-size: 17px }
+      nav { min-height: 60px; gap: 8px; font-size: 14px }
+      nav .links { gap: 12px }
+      .brand span { display: none }
+      section:not(.hero),footer { padding: 36px 0 }
+    }
+    @media print {
+      header,.cta { display: none }
+      .hero,.row,.grid { display: block }
+      aside { display: none }
+      article,.row { break-inside: avoid; margin-bottom: 12px }
+    }
+  </style>
 </head>
-
-<body class="no-hero" data-spy="scroll" data-target=".site-navbar-target" data-offset="300">
-
-  <!-- 상단 네비 -->
-  <nav class="navbar navbar-expand-lg navbar-dark ftco_navbar ftco-navbar-light site-navbar-target" id="ftco-navbar">
-    <div class="container">
-      <a class="navbar-brand" href="index.html"><span>M</span>inTaeYeong</a>
-      <button class="navbar-toggler js-fh5co-nav-toggle fh5co-nav-toggle" type="button" data-toggle="collapse"
-        data-target="#ftco-nav" aria-controls="ftco-nav" aria-expanded="false" aria-label="Toggle navigation">
-        <span class="oi oi-menu"></span> Menu
-      </button>
-
-      <div class="collapse navbar-collapse" id="ftco-nav">
-        <ul class="navbar-nav nav ml-auto">
-          <li class="nav-item"><a href="#about-section" class="nav-link"><span>About Me</span></a></li>
-          <li class="nav-item"><a href="#projects-section" class="nav-link"><span>Core Projects</span></a></li>
-          <li class="nav-item"><a href="#page-3" class="nav-link"><span>My Engineering Values</span></a></li>
-          <li class="nav-item"><a href="#contact-section" class="nav-link"><span>Contact</span></a></li>
-        </ul>
-      </div>
-    </div>
+<body>
+<header>
+  <nav class="wrap" aria-label="주요 메뉴">
+    <a class="brand" href="#about-section" aria-label="민태영 소개"><b>M</b><span>민태영</span></a>
+    <div class="links"><a href="#career">경력</a><a href="#projects-section">프로젝트</a><a href="#skills">기술</a><a href="#contact-section">연락처</a></div>
   </nav>
-
-  <!-- About -->
-  <section class="ftco-about img ftco-section ftco-no-pt ftco-no-pb" id="about-section">
-    <div class="container">
-      <div class="row d-flex no-gutters">
-        <!-- LEFT: Intro (기존 이미지 영역 대체) -->
-        <div class="col-md-6 col-lg-6 d-flex">
-          <div class="py-5 px-4 px-md-5 w-100">
-            <div class="row justify-content-start pb-3">
-              <div class="col-md-12 heading-section ftco-animate">
-                <h1 class="big">About</h1>
-                <h2 class="mb-4">About Me</h2>
-
-                <p class="mb-4">
-                  복잡한 요구사항을 단순히 구현하는 데 그치지 않고
-                  그 안에 숨겨진 정책과 흐름을 정리해 팀이 함께 이해할 수 있는 구조로 설계하는
-                  4년 차 Backend Developer 민태영입니다.
-                  변화하는 요구 속에서도 수정 비용을 낮출 수 있는 구조를 고민하며
-                  단기적인 동작보다 장기적인 유지 가능성을 더 중요하게 생각합니다.
-                </p>
-
-                <p class="mb-0">
-                  <!-- 이 포트폴리오는 진행한 프로젝트의 상세한 배경과 설계 과정, 그리고 개선 흐름을 중심으로 구성했습니다. -->
-                </p>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- RIGHT: Basic Info (기존 우측 컬럼 유지) -->
-        <div class="col-md-6 col-lg-6 pl-md-5 py-5">
-          <div class="row justify-content-start pb-3">
-            <div class="col-md-12 heading-section ftco-animate">
-              <h2 class="mb-4">Basic Info</h2>
-
-              <ul class="about-info mt-4 px-md-0 px-2">
-                <li class="d-flex"><span>Name:</span> <span>민태영</span></li>
-                <li class="d-flex"><span>Role:</span> <span>Backend Developer</span></li>
-                <li class="d-flex"><span>Experience:</span> <span>4+ Years</span></li>
-                <li class="d-flex"><span>Main Stack:</span> <span>Java · Spring Boot · Mybatis · JPA · RDB</span></li>
-                <li class="d-flex"><span>Location:</span> <span>Bucheon, Korea</span></li>
-                <li class="d-flex">
-                  <span>GitHub:</span>
-                  <span>
-                    <a href="https://github.com/taeyeongmin" target="_blank" rel="noopener noreferrer">
-                      github.com/taeyeongmin
-                    </a>
-                  </span>
-                </li>
-                <li class="d-flex">
-                  <span>Blog:</span>
-                  <span>
-                    <a href="https://tytydev.tistory.com" target="_blank" rel="noopener noreferrer">
-                      tytydev.tistory.com
-                    </a>
-                  </span>
-                </li>
-              </ul>
-
-            </div>
-          </div>
-        </div>
+</header>
+<main class="wrap">
+  <section class="hero" id="about-section">
+    <div>
+      <div class="label">JAVA / SPRING BOOT</div>
+      <h1>백엔드 개발자 <span>민태영</span></h1>
+      <p>이커머스와 CRM에서 주문, 재고, 포인트를 다뤄 온 5년 차 개발자입니다. 현재는 매장 POS와 온라인몰을 CRM에 연결하고, 채널별 구매 내역과 혜택이 브랜드 정책에 맞게 반영되는지 검증합니다.</p>
+      <div class="links">
+        <a class="cta" href="#projects-section">프로젝트 보기 ↓</a>
+        <a href="https://github.com/taeyeongmin">GitHub ↗</a>
+        <a href="https://tytydev.tistory.com/">기술 블로그 ↗</a>
       </div>
+    </div>
+    <aside aria-label="대표 사례">
+      <a href="#crm"><small>01 &nbsp; 신세계 casamia · JAJU</small>브랜드별 쿠폰·포인트 정책 통합</a>
+      <a href="#mall"><small>02 &nbsp; 아이스크림몰</small>동시 주문 시 초과 판매 방지</a>
+      <a href="#mail"><small>03 &nbsp; 사내 그룹웨어</small>요청 응답 시간 2~3초 → 약 0.5초</a>
+    </aside>
+  </section>
+  <section id="career">
+    <div class="label">EXPERIENCE</div>
+    <h2>경력</h2>
+    <div class="row">
+      <div><time datetime="2026-04">2026.04</time> — 재직 중<h3>퀸텟시스템즈</h3></div>
+      <div><p>자사 CRM 솔루션에서 고객사별 회원 등급, 쿠폰, 포인트 기능을 개발하고 운영합니다. 신규 브랜드의 정책을 반영하고 외부 시스템과 주고받는 거래 데이터를 검증합니다.</p>
+      <div class="tags">Java · Spring Boot · Spring Batch · MSSQL · Stored Procedure · ETL</div></div>
+    </div>
+    <div class="row">
+      <div><time datetime="2022-03">2022.03</time> — <time datetime="2025-12">2025.12</time><h3>코아메소드</h3></div>
+      <div><p>이커머스, LMS, 그룹웨어의 API와 관리 화면을 개발했습니다. 장바구니와 주문 처리, 쿼리 최적화, Linux 서버 운영 및 배포 자동화를 담당했습니다.</p>
+      <div class="tags">Java · Kotlin · Spring · MyBatis · MySQL · MariaDB · Jenkins · Docker</div></div>
     </div>
   </section>
-
-
-  <!-- Counter -->
-  <section class="ftco-section ftco-no-pb ftco-counter img" id="section-counter" style="padding-top: 1.0rem;">
-    <div class="container-fluid px-md-5">
-      <div class="row d-md-flex align-items-center">
-        <div class="col-md d-flex justify-content-center counter-wrap ftco-animate">
-          <div class="block-18 shadow">
-            <div class="text">
-              <strong class="number" data-number="4">0</strong>
-              <span>Years of experience</span>
-            </div>
-          </div>
-        </div>
-        <div class="col-md d-flex justify-content-center counter-wrap ftco-animate">
-          <div class="block-18 shadow">
-            <div class="text">
-              <strong class="number" data-number="6">0</strong>
-              <span>Complete Projects</span>
-            </div>
-          </div>
-        </div>
-        <div class="col-md d-flex justify-content-center counter-wrap ftco-animate">
-          <div class="block-18 shadow">
-            <div class="text">
-              <strong class="number">40+</strong>
-              <span>Tech Post</span>
-            </div>
-          </div>
-        </div>
-      </div>
+  <section id="projects-section">
+    <div class="label">PROJECTS</div>
+    <h2>주요 프로젝트</h2>
+    <div class="grid">
+      <article id="crm">
+        <div class="label">2026.08 — 진행 중</div>
+        <h3>신세계 casamia · JAJU CRM 통합</h3>
+        <p>두 브랜드의 쿠폰과 포인트 정책을 하나의 CRM에 반영하고, 채널마다 처리 결과가 달라지는 지점을 확인했습니다.</p>
+        <ul>
+          <li>POS와 두 온라인몰의 연동 로직을 수정하고 브랜드별 업무 시나리오로 통합 테스트를 진행했습니다.</li>
+          <li>검증 쿼리로 처리 결과를 대조하고, 현업 담당자가 직접 검수할 수 있도록 결과를 엑셀로 정리했습니다.</li>
+        </ul>
+        <div class="tags">CRM · POS · 온라인몰 · SQL</div>
+      </article>
+      <article id="descente">
+        <div class="label">2026.04 — 2026.08</div>
+        <h3>데상트 CRM 운영 및 브랜드 확장</h3>
+        <p>신규 브랜드 출시에 맞춰 회원 등급과 포인트 처리 로직을 개선했습니다.</p>
+        <ul>
+          <li>외부 시스템에 신규 브랜드 데이터가 전달되도록 연계 파이프라인을 확장했습니다.</li>
+          <li>운영 데이터가 일치하지 않을 때는 처리 단계를 따라가며 원인을 찾고 관련 로직을 수정했습니다.</li>
+        </ul>
+        <div class="tags">CRM · ETL · 데이터 정합성 검증</div>
+      </article>
+      <article id="osstem">
+        <div class="label">2025.10 — 2025.12</div>
+        <h3>오스템임플란트 정기 주문</h3>
+        <p>정기배송 기간이 모든 계약에 24개월로 적용되던 문제를 찾아 실제 계약 기간에 따라 계산하도록 수정했습니다.</p>
+        <ul>
+          <li>관리자용 정기 주문 기능과 연동 API를 개발했습니다.</li>
+          <li>주문 화면 담당자와 요청·응답 형식, 주문 상태 변화, 예외 조건을 정리하고 통합 테스트를 진행했습니다.</li>
+        </ul>
+        <div class="tags">Spring Boot · Next.js · API 연동</div>
+      </article>
+      <article id="mail">
+        <div class="label">2025.03 — 2025.09</div>
+        <h3>그룹웨어 메일 발송 비동기화</h3>
+        <p>외부 메일 API 응답을 기다리던 요청의 응답 시간을 2~3초에서 약 0.5초로 단축했습니다.</p>
+        <ul>
+          <li>@Async로 사용자 요청과 메일 발송을 분리하고, 발송 요청을 기록하는 아웃박스 패턴을 적용했습니다.</li>
+          <li>전자결재에서 결재선을 트리 형태로 조회할 수 있도록 개선하고 개발·운영 서버 배포를 자동화했습니다.</li>
+        </ul>
+        <div class="tags">Java · Spring · MariaDB · Ubuntu</div>
+        <div class="links"><a href="pages/project-detail/groupware.html">그룹웨어 상세 보기 →</a></div>
+      </article>
+      <article id="mall">
+        <div class="label">2024.07 — 2025.02</div>
+        <h3>아이스크림몰 장바구니·주문 API</h3>
+        <p>동시에 주문이 들어올 때 재고가 음수가 되는 문제를 해결해 초과 판매를 방지했습니다.</p>
+        <ul>
+          <li>문구 입력 등 새로운 상품 옵션을 주문까지 전달하도록 장바구니와 주문의 데이터 구조를 함께 변경했습니다.</li>
+          <li>받은 장바구니 조회의 병목 구간을 분석해 응답 속도를 개선했습니다.</li>
+        </ul>
+        <div class="tags">Kubernetes · MSA · Spring · MyBatis</div>
+        <div class="links"><a href="pages/project-detail/iscream.html">아이스크림몰 상세 보기 →</a><a href="https://i-screammall.co.kr/">사이트 ↗</a></div>
+      </article>
+      <article id="study">
+        <div class="label">2026.01 — 2026.03 · 개인 프로젝트</div>
+        <h3>StudyWith 스터디 모집 플랫폼</h3>
+        <p>스터디 모집부터 가입 승인, 운영, 종료까지 직접 설계하고 구현했습니다.</p>
+        <ul>
+          <li>방장, 매니저, 일반 회원별로 공지와 가입 승인 권한을 구분했습니다.</li>
+          <li>API 명세와 ERD를 작성하고 클라우드에 백엔드를 배포해 HTTPS와 서버 프로세스 상시 실행 환경을 구성했습니다.</li>
+        </ul>
+        <div class="tags">Spring Boot · JPA · JWT · Next.js · Nginx</div>
+        <div class="links"><a href="pages/project-detail/study-with.html">StudyWith 상세 보기 →</a><a href="https://github.com/taeyeongmin/study_with_be">GitHub ↗</a><a href="https://study-with-fe.vercel.app/">사이트 ↗</a></div>
+      </article>
     </div>
+    <details>
+      <summary>2024.04 — 2024.07 · 창업 지원 사이트 구축</summary>
+      <p>관리자가 회원 정보를 열람할 때 열람자, 대상 회원, 사유, 시각을 기록하는 공통 기능을 구현했습니다. Flyway로 개발·테스트 환경의 스키마 변경을 관리하고 Jenkins로 배포를 자동화했습니다. <a href="https://www.alldotstore.co.kr/">사이트 ↗</a></p>
+    </details>
+    <details>
+      <summary>2022.12 — 2024.01 · 대한약사회 통합 시스템 재구축</summary>
+      <p>결제 중 로그인 세션이 사라지는 오류를 서버 구성과 세션 설정까지 추적해 해결했습니다. 지부별 사이트 생성 기능과 교육 이수자 일괄 등록 기능도 개발했습니다. <a href="https://www.kpanet.or.kr/">사이트 ↗</a></p>
+    </details>
+    <details>
+      <summary>2022.05 — 2022.10 · 스푼라디오 API 전환</summary>
+      <p>Python API를 Java로 전환하는 프로젝트에서 Spring Security로 권한별 접근을 제어했습니다. AWS S3, SES, Lambda, CloudFront를 활용해 파일·메일 기능을 개발했습니다.</p>
+    </details>
   </section>
-
-  <!-- Resume / Projects / Tech Stack & Insights (sidebar + 본문) -->
-  <section class="ftco-section ftco-no-pb goto-here" id="resume-section">
-    <div class="container">
-      <div class="row">
-
-        <!-- 사이드바-->
-        <div class="col-md-3">
-          <nav id="navi">
-            <ul>
-              <li><a href="#projects-section">Core Projects</a></li>
-              <li><a href="#page-3">My Engineering Values</a></li>
-              <li><a href="#contact-section">Contact</a></li>
-            </ul>
-          </nav>
-        </div>
-
-        <div class="col-md-9" id="education-section">
-
-          <!-- Projects 섹션 -->
-          <div id="page-2" class="page two projects-album">
-            <div class="heading-section ftco-animate">
-              <h2 id="projects-section" class="heading">Core Projects</h2>
-            </div>
-
-            <div class="album-grid">
-
-              <!-- StudyWith (Side) -->
-              <article class="album-card ftco-animate">
-                <div class="album-topline"></div>
-                <div class="album-body">
-                  <div class="album-head">
-                    <h3 class="album-title">
-                      <a href="./pages/project-detail/study-with.html" class="album-title-link" target="_blank"
-                        rel="noopener noreferrer">
-                        StudyWith
-                        <span class="type-badge side">Side</span>
-                      </a>
-                    </h3>
-                  </div>
-
-                  <p class="album-role">
-                    스터디 그룹 모집 → 가입 → 운영 전 과정을 지원하는 플랫폼을 설계하고, 실서비스 형태로 배포·운영.
-                  </p>
-
-                  <ul class="album-impacts">
-                    <li>상태 전이/권한 정책을 중심으로 도메인 구조 설계</li>
-                    <li>실시간 알림 등 운영 관점 기능 포함</li>
-                    <li>API 문서/ERD/배포 구성 등 산출물 기반으로 증빙</li>
-                  </ul>
-
-                  <div class="album-tags">
-                    <span class="album-tag">Spring Boot</span>
-                    <span class="album-tag">JPA, Spring Data JPA</span>
-                    <span class="album-tag">DDD</span>
-                    <span class="album-tag">Next.js</span>
-                    <span class="album-tag">JWT</span>
-                    <span class="album-tag">Nginx</span>
-                    <span class="album-tag">NCP</span>
-                  </div>
-
-                  <div class="album-actions">
-                    <div class="d-flex w-100 justify-content-between align-items-center" style="gap:10px; flex-wrap:wrap;">
-                      <div class="d-flex" style="gap:10px; flex-wrap:wrap;">
-                        <a href="./pages/project-detail/study-with.html" class="btn btn-primary btn-sm" target="_blank"
-                          rel="noopener noreferrer">상세 보기</a>
-                        <a href="https://github.com/taeyeongmin/study_with_be" target="_blank" rel="noopener noreferrer"
-                          class="btn btn-outline-secondary btn-sm">Github</a>
-                      </div>
-                      <a href="https://study-with-fe.vercel.app"
-                        class="btn btn-outline-primary btn-sm ml-auto"
-                        target="_blank"
-                        rel="noopener noreferrer">
-                        사이트 바로가기</a>
-                    </div>
-                  </div>
-                </div>
-              </article>
-
-              <!-- 그룹웨어 (Work) -->
-              <article class="album-card ftco-animate">
-                <div class="album-topline"></div>
-                <div class="album-body">
-                  <div class="album-head">
-                    <h3 class="album-title">
-                      <a href="./pages/project-detail/groupware.html" class="album-title-link" target="_blank"
-                        rel="noopener noreferrer">
-                        사내 그룹웨어 유지보수
-                        <span class="type-badge">Work</span>
-                      </a>
-                    </h3>
-                  </div>
-
-                  <p class="album-role">
-                    운영 병목을 진단해 비동기/인덱스/쿼리 개선으로 응답 성능과 처리 안정성을 강화.
-                  </p>
-
-                  <ul class="album-impacts">
-                    <li>메일 발송 처리 개선 (3~4초 → 0.5초)</li>
-                    <li>인덱스 정리/신규 설계 및 데이터 정합성 검토</li>
-                    <li>전자결재 트리 구조 뷰 개선</li>
-                  </ul>
-
-                  <div class="album-tags">
-                    <span class="album-tag">Java</span>
-                    <span class="album-tag">Spring</span>
-                    <span class="album-tag">MariaDB</span>
-                    <span class="album-tag">JSP</span>
-                    <span class="album-tag">Ubuntu</span>
-                  </div>
-
-                  <div class="album-actions">
-                    <div class="d-flex" style="gap:10px; flex-wrap:wrap;">
-                      <a href="./pages/project-detail/groupware.html" class="btn btn-primary btn-sm" target="_blank"
-                        rel="noopener noreferrer">상세 보기
-                      </a>
-                    </div>
-                  </div>
-                </div>
-              </article>
-
-              <!-- 아이스크림 몰 (Work) -->
-              <article class="album-card ftco-animate">
-                <div class="album-topline"></div>
-                <div class="album-body">
-                  <div class="album-head">
-                    <h3 class="album-title">
-                      <a href="./pages/project-detail/iscream.html" class="album-title-link" target="_blank"
-                        rel="noopener noreferrer">
-                        아이스크림 몰 사이트 재구축
-                        <span class="type-badge">Work</span>
-                      </a>
-                    </h3>
-                  </div>
-
-                  <p class="album-role">
-                    핵심 구매 플로우(장바구니/주문)의 안정성을 확보하고, 상품 타입 확장에 대응 가능한 스키마 개선을 주도.
-                  </p>
-
-                  <ul class="album-impacts">
-                    <li>상품 타입 확장 대응을 위한 장바구니/주문 스키마 개선</li>
-                    <li>성능 저하 구간 분석/개선으로 피크 트래픽 대응 안정성 확보</li>
-                    <li>관리자 기능 확대로 운영 처리 범위 확대</li>
-                  </ul>
-
-                  <div class="album-tags">
-                    <span class="album-tag">Spring</span>
-                    <span class="album-tag">MSA</span>
-                    <span class="album-tag">RDB</span>
-                    <span class="album-tag">MyBatis/JPA</span>
-                    <span class="album-tag">Performance</span>
-                    <span class="album-tag">Admin</span>
-                  </div>
-
-                  <div class="album-actions">
-                    <div class="d-flex w-100 justify-content-between align-items-center" style="gap:10px; flex-wrap:wrap;">
-                      <a href="./pages/project-detail/iscream.html" class="btn btn-primary btn-sm" target="_blank"
-                        rel="noopener noreferrer">상세 보기</a>
-                      <a href="https://i-screammall.co.kr"
-                        class="btn btn-outline-primary btn-sm ml-auto"
-                        target="_blank"
-                        rel="noopener noreferrer">
-                        사이트 바로가기</a>
-                    </div>
-                  </div>
-                </div>
-              </article>
-
-              <!-- 오스템 (Work) -->
-              <article class="album-card ftco-animate">
-                <div class="album-topline"></div>
-                <div class="album-body">
-                  <div class="album-head">
-                    <h3 class="album-title">
-                      오스템 임플란트 이커머스 리뉴얼
-                      <span class="type-badge">Work</span>
-                    </h3>
-                  </div>
-
-                  <p class="album-role">
-                    주문 도메인 기능 개발과 함께 브랜치/릴리즈 전략과 연동 API 계약을 정리해 안정성을 높임.
-                  </p>
-
-                  <ul class="album-impacts">
-                    <li>dev/stg 브랜치 전략 정리로 릴리즈 흐름 명확화</li>
-                    <li>외부 연동 API 계약 정리 및 통합 테스트 안정화</li>
-                    <li>BO 정기 주문/연동 기능 개발</li>
-                  </ul>
-
-                  <div class="album-tags">
-                    <span class="album-tag">Spring</span>
-                    <span class="album-tag">API Contract</span>
-                    <span class="album-tag">Release</span>
-                    <span class="album-tag">E-commerce</span>
-                  </div>
-
-                </div>
-              </article>
-
-            </div>
-          </div>
-
-          <!-- Tech Stack & Insights -->
-          <div id="page-3" class="page three">
-            <h2 class="heading">My Engineering Values</h2>
-            <div class="resume-wrap d-flex ftco-animate">
-              <div class="icon d-flex align-items-center justify-content-center">
-              </div>
-              <div class="text pl-3">
-                <h2>완성의 기준은 배포 후에도 안정적으로 운영되는가입니다</h2>
-                <p>
-                  개발 완료는 끝이 아니라 시작이라고 생각합니다.
-                  배포 환경, 보안, 장애 가능성, 운영 편의성까지 고려해
-                  <strong>지속 가능한 서비스</strong>를 목표로 합니다.
-                  운영에서의 문제는 결국 개발 과정의 선택으로부터 나온다고 믿습니다.
-                </p>
-              </div>
-            </div>
-
-            <div class="resume-wrap d-flex ftco-animate">
-              <div class="icon d-flex align-items-center justify-content-center">
-              </div>
-              <div class="text pl-3">
-                <h2>변경 가능성이 높은 지점을 격리해 유지보수 비용을 줄입니다</h2>
-                <p>
-                  구현의 멋보다 수정 비용을 더 중요하게 봅니다.
-                  변경 가능성이 높은 요소를 분리하고
-                  의존 방향을 일관되게 유지해 영향 범위를 좁힙니다.
-                  코드는 오늘만 동작하는 것이 아니라
-                  내일의 요구사항 변화에도 안전하게 적응해야 한다고 생각합니다.
-                </p>
-              </div>
-            </div>
-
-            <div class="resume-wrap d-flex ftco-animate">
-              <div class="icon d-flex align-items-center justify-content-center">
-              </div>
-              <div class="text pl-3">
-                <h2>핵심 규칙은 테스트로 잠그고 리팩토링 속도를 확보합니다</h2>
-                <p>
-                  테스트는 잘 되는지 확인이 아니라 깨지지 않게 보호하기 위한 장치라 생각합니다.
-                  핵심 정책과 예외 케이스를 테스트로 고정해
-                  기능 확장과 구조 개선이 반복되어도 신뢰성을 유지합니다.
-                  테스트가 없는 코드는 장기적으로 속도를 잃는다고 믿습니다.
-                </p>
-              </div>
-            </div>
-
-            <div class="resume-wrap d-flex ftco-animate">
-              <div class="icon d-flex align-items-center justify-content-center">
-              </div>
-              <div class="text pl-3">
-                <h2>규칙을 먼저 정의하고 코드는 그 규칙을 구현합니다</h2>
-                <p>
-                  기능을 추가하기 전에 허용되는 흐름과 금지되는 흐름을 먼저 정의합니다.
-                  상태 전이와 권한 규칙을 명확히 고정해 예외 케이스가 늘어나도
-                  시스템이 흔들리지 않도록 설계합니다.
-                  로직은 규칙을 설명할 수 있어야 하며 규칙이 바뀌면 영향 범위를 통제할 수 있어야 한다고 믿습니다.
-                </p>
-              </div>
-            </div>
-
-          </div>
-        </div>
-      </div>
-    </div>
+  <section id="skills">
+    <div class="label">TOOLKIT</div>
+    <h2>기술과 자격</h2>
+    <div class="row"><h3>백엔드 · 데이터</h3><p>Java, Kotlin, Spring Boot, Spring MVC, Spring Security, Spring Batch, JPA, MyBatis, JUnit 5, Mockito<br>MSSQL, MySQL, MariaDB, PostgreSQL, Oracle</p></div>
+    <div class="row"><h3>배포 · 프론트엔드</h3><p>Linux, Tomcat, Jenkins, Docker, Kubernetes, Argo CD, Git<br>React, Next.js, JavaScript, jQuery, JSP, Thymeleaf</p></div>
+    <div class="row"><h3>자격 · 교육</h3><p>정보처리기사(2024) · SQLD(2023) · 정보처리산업기사(2022)<br>KH 정보교육원 웹 개발자 과정 수료(2022) · 인하공업전문대학 조선해양과 졸업(2020)</p></div>
   </section>
-
-  <!-- Contact -->
-  <section class="ftco-section contact-section ftco-no-pb" id="contact-section" style="padding-top: 2.5rem;">
-    <div class="container">
-      <div class="row justify-content-center mb-5 pb-3">
-        <div class="col-md-7 heading-section text-center ftco-animate">
-          <h1 class="big big-2">Contact</h1>
-          <h2 class="mb-4">Contact</h2>
-        </div>
-      </div>
-
-      <div class="row d-flex contact-info mb-5" style="justify-content: center;">
-
-        <div class="col-md-6 col-lg-3 d-flex ftco-animate">
-          <div class="align-self-stretch box text-center p-4 shadow">
-            <div class="icon d-flex align-items-center justify-content-center">
-              <span class="icon-paper-plane"></span>
-            </div>
-            <div>
-              <h3 class="mb-4">Email Address</h3>
-              <p><a href="mailto:tyty08150@naver.com">tyty08150@naver.com</a></p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
+  <section id="page-3">
+    <div class="label">HOW I WORK</div>
+    <h2>일하는 방식</h2>
+    <p>개발에 앞서 기획자와 동료 개발자에게 기능의 목적과 기술적 제약을 공유합니다. 여러 시스템이 연결된 작업에서는 예외 상황까지 함께 정리합니다. 오스템에서는 주문 상태별 API 동작을 담당자와 맞췄고, CRM 통합에서는 현업 담당자가 브랜드별 처리 결과를 직접 확인할 수 있도록 검증 자료를 만들었습니다.</p>
   </section>
-
-  <footer class="ftco-footer ftco-section">
-    <div class="container">
-      <div class="row">
-        <div class="col-md-12 text-center">
-          <p>
-            Copyright &copy;
-            <script>document.write(new Date().getFullYear());</script>
-            All rights reserved | This template is made with
-            <i class="icon-heart color-danger" aria-hidden="true"></i> by
-            <a href="https://colorlib.com" target="_blank" rel="noopener noreferrer">Colorlib</a>
-          </p>
-        </div>
-      </div>
+</main>
+<footer id="contact-section">
+  <div class="wrap">
+    <h2>민태영에게 연락하기</h2>
+    <div class="links">
+      <a href="mailto:tyty08150@naver.com">tyty08150@naver.com</a>
+      <a href="https://github.com/taeyeongmin">GitHub ↗</a>
+      <a href="https://tytydev.tistory.com/">기술 블로그 ↗</a>
     </div>
-  </footer>
-
-  <!-- loader -->
-  <div id="ftco-loader" class="show fullscreen">
-    <svg class="circular" width="48px" height="48px">
-      <circle class="path-bg" cx="24" cy="24" r="22" fill="none" stroke-width="4" stroke="#eeeeee" />
-      <circle class="path" cx="24" cy="24" r="22" fill="none" stroke-width="4" stroke-miterlimit="10"
-        stroke="#F96D00" />
-    </svg>
+    <small>© 민태영 · Original template by <a href="https://colorlib.com">Colorlib</a></small>
   </div>
-
-  <script src="js/jquery.min.js"></script>
-  <script src="js/jquery-migrate-3.0.1.min.js"></script>
-  <script src="js/popper.min.js"></script>
-  <script src="js/bootstrap.min.js"></script>
-  <script src="js/jquery.easing.1.3.js"></script>
-  <script src="js/jquery.waypoints.min.js"></script>
-  <script src="js/jquery.stellar.min.js"></script>
-  <script src="js/owl.carousel.min.js"></script>
-  <script src="js/jquery.magnific-popup.min.js"></script>
-  <script src="js/aos.js"></script>
-  <script src="js/jquery.animateNumber.min.js"></script>
-  <script src="js/scrollax.min.js"></script>
-
-  <script src="js/main.js"></script>
-
+</footer>
 </body>
-
 </html>
