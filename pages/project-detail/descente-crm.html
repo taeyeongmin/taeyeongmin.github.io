@@ -288,7 +288,7 @@
     <div class="container">
       <span class="detail-kicker"><span class="dot"></span> Work Project · 2026.04 — 2026.08 · 퀸텟시스템즈</span>
       <h1 class="detail-title">데상트 CRM 운영 및 브랜드 확장</h1>
-      <p class="detail-sub">신규 브랜드의 포인트와 회원 등급을 기존 CRM과 외부 연계 흐름에 반영했습니다. 요구사항 분석부터 CRM 로직 수정, 외부 데이터 연계, 운영 데이터 검증까지 담당했습니다.</p>
+      <p class="detail-sub">데상트의 회원 등급과 포인트를 관리하는 CRM을 운영했습니다. 신규 브랜드 출시에 맞춰 회원별 등급과 가용 포인트를 구분하고, 외부 시스템으로 전달하는 데이터 항목을 확장했습니다.</p>
 
       <div class="row mt-4">
         <div class="col-lg-8">
@@ -317,7 +317,7 @@
             <h4>목차</h4>
             <a href="#sec-1">1. 서비스 개요 | 배경과 목적</a>
             <a href="#sec-2">2. 진행한 일 | 문제 해결</a>
-            <a href="#sec-3">3. 검증과 결과</a>
+            <a href="#sec-3">3. 성과와 결과</a>
           </div>
         </div>
       </div>
@@ -327,11 +327,12 @@
   <section id="sec-1" class="detail-section bg-soft">
     <div class="container">
       <h2 class="section-title">1. 서비스 개요 | 배경과 목적</h2>
+      <p class="section-desc">데상트 CRM은 회원의 구매 실적과 포인트 정보를 관리합니다. 마케팅 담당자는 이 정보를 바탕으로 캠페인 대상 회원을 선정하고, 리포트에서 브랜드별 실적을 확인합니다.</p>
       <div class="case">
         <div class="case-head">
-          <h3 class="case-title">신규 브랜드의 회원 데이터 분리</h3>
+          <h3 class="case-title">신규 브랜드 출시가 기존 회원 관리에 미치는 영향</h3>
         </div>
-        <p class="section-desc mb-0">신규 브랜드를 추가하면서 회원 단위로 브랜드별 가용 포인트와 등급을 구분해야 했습니다. CRM에서 계산 결과를 보관하는 구조가 바뀌면 외부 시스템에 전달하는 데이터 항목도 함께 맞춰야 했습니다.</p>
+        <p class="section-desc mb-0">한 회원이 여러 브랜드에서 구매하면 브랜드마다 회원 등급과 사용할 수 있는 포인트가 달라질 수 있습니다. 신규 브랜드의 등급과 잔액을 별도로 관리하고, CRM에서 조회한 값이 외부 시스템에도 같은 기준으로 전달되도록 하는 것이 목표였습니다.</p>
       </div>
     </div>
   </section>
@@ -341,34 +342,43 @@
       <h2 class="section-title">2. 진행한 일 | 문제 해결</h2>
       <div class="case">
         <div class="case-head">
-          <h3 class="case-title">CRM 로직과 외부 연계 확장</h3>
+          <h3 class="case-title">회원 등급과 가용 포인트를 브랜드별로 분리</h3>
         </div>
+        <p class="section-desc mb-0">신규 브랜드의 등급과 포인트가 어디서 저장되고 어떤 기능에서 사용되는지 확인했습니다. 회원 정보를 기준으로 대상 고객을 선정하고 리포트에 표시하는 과정까지 변경 범위를 검토했습니다.</p>
         <div class="case-grid">
           <div class="case-item">
-            <h5>CRM 처리</h5>
-            <p>회원별 가용 포인트와 등급에 신규 브랜드를 구분해 반영하도록 관련 로직을 수정했습니다.</p>
+            <h5>회원 등급</h5>
+            <p>한 회원의 기존 브랜드 등급과 신규 브랜드 등급을 구분할 수 있도록 신규 브랜드의 등급 정보를 저장하고 조회하는 로직을 확장했습니다.</p>
           </div>
           <div class="case-item">
-            <h5>외부 연계</h5>
-            <p>CRM에서 보관한 신규 브랜드 값이 외부 시스템에 전달되도록 연계 파이프라인의 데이터 항목을 확장했습니다.</p>
+            <h5>가용 포인트</h5>
+            <p>회원이 해당 브랜드에서 사용할 수 있는 잔액을 개별적으로 확인할 수 있도록 신규 브랜드의 가용 포인트 항목을 분리했습니다.</p>
           </div>
           <div class="case-item">
-            <h5>환경별 검증</h5>
-            <p>외부 ETL 파이프라인은 운영 환경에서만 실행되는 제약이 있었습니다. 개발 환경에서는 CRM 로직과 저장 데이터를 확인하고, 운영에서는 외부 연계에 사용되는 값을 함께 확인했습니다.</p>
+            <h5>외부 시스템 연계</h5>
+            <p>CRM의 신규 항목이 외부로 전달되도록 데이터 추출·변환·적재(ETL) 과정에 신규 브랜드의 등급과 가용 포인트를 반영했습니다.</p>
           </div>
         </div>
+      </div>
+
+      <div class="case">
+        <div class="case-head">
+          <h3 class="case-title">개발 환경과 운영 환경에서 검증 범위를 나눈 이유</h3>
+        </div>
+        <p class="section-desc mb-0">외부 연계 파이프라인은 운영 환경에서만 실행할 수 있었습니다. 개발 환경에서는 회원별 등급과 포인트가 CRM에 어떻게 저장되고 조회되는지 확인했습니다. 운영 반영 후에는 같은 회원과 브랜드를 기준으로 CRM에 저장된 값과 외부 연계에 쓰이는 값을 대조했습니다.</p>
       </div>
     </div>
   </section>
 
   <section id="sec-3" class="detail-section bg-soft">
     <div class="container">
-      <h2 class="section-title">3. 검증과 결과</h2>
+      <h2 class="section-title">3. 성과와 결과</h2>
       <div class="case">
         <div class="case-head">
-          <h3 class="case-title">신규 브랜드 데이터 반영과 운영 검증</h3>
+          <h3 class="case-title">CRM에서 외부 연계까지 신규 브랜드 정보 반영</h3>
         </div>
-        <p class="section-desc mb-0">신규 브랜드의 가용 포인트와 회원 등급을 기존 CRM 안에서 별도로 다루고 외부로 전달할 수 있게 했습니다. 운영 데이터가 맞지 않는 경우에는 CRM 처리 결과와 연계 데이터를 단계별로 따라가며 원인을 찾아 관련 로직을 수정했습니다.</p>
+        <p class="section-desc mb-0">신규 브랜드 회원의 등급과 가용 포인트를 기존 브랜드 값과 구분해 조회하고 외부 시스템에 전달할 수 있게 됐습니다. 한 회원이 여러 브랜드를 이용해도 각 브랜드에서 적용할 등급과 잔액을 따로 확인할 수 있습니다.</p>
+        <div class="metric"><strong>검증 방법</strong><br>운영 중 값이 일치하지 않을 때는 회원 정보에 저장된 값부터 외부 연계 데이터까지 순서대로 비교했습니다. 어느 단계에서 값이 달라졌는지 확인한 뒤 해당 처리 로직을 수정했습니다.</div>
       </div>
 
       <div class="detail-actions">
